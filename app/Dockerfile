@@ -4,9 +4,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-# zlib and zstd fixes are out but the base image lacks them; drop once it has them
+# fixes for these packages are out but the base image lacks them; drop once it has them
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 \
+    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 libc6 libc-bin libssl3t64 openssl openssl-provider-legacy \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
